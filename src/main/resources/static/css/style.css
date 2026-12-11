@@ -105,7 +105,6 @@ input[type="password"]:focus {
     margin-top: 20px;
     font-size: 14px;
     color: #333333;
-    text-align: center;
 }
 
 .notice.error {
