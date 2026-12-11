@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    BIT235 Object Oriented Programming - Assessment 2 Part A
+    Student: Wu Kailong (S1580792), Class IT1
+    Purpose: Maven build file for the Wiki Administrator Login application.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Inherit dependency and plugin versions from Spring Boot -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>2.7.18</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.bit235</groupId>
+    <artifactId>wiki-admin-login</artifactId>
+    <version>1.0.0</version>
+    <name>WikiAdminLogin</name>
+    <description>
+        Assessment 2 Part A - Wiki administrator login and user authentication
+    </description>
+
+    <properties>
+        <!-- Java 11, the version installed in the Melbourne Polytechnic labs -->
+        <java.version>11</java.version>
+    </properties>
+
+    <dependencies>
+        <!-- Spring MVC and embedded Tomcat: provides the DispatcherServlet -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Thymeleaf template engine for the login, welcome and error views -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-thymeleaf</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Builds an executable jar that can be started with java -jar -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

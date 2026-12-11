@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!--
+    BIT235 Object Oriented Programming - Assessment 2 Part A
+    Student: Wu Kailong (S1580792), Class IT1
+    Login view rendered by Thymeleaf.
+    The layout follows the login screen given in the assessment specification:
+    a "Username" label above a grey text box, a "Password" label above a grey
+    password box, and a blue "Login" button underneath.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Wiki Administrator Login</title>
+    <!-- Shared stylesheet served from src/main/resources/static/css -->
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<!-- Single form panel: the page shows the two fields and the Login button only -->
+<div class="login-panel">
+
+    <!--
+        method="post" sends the credentials in the request body instead of the URL.
+        th:action builds the URL of the /login mapping,
+        th:object binds the form to the model attribute "loginForm",
+        and th:field keeps the field name and any value previously typed.
+    -->
+    <form th:action="@{/login}" th:object="${loginForm}" method="post">
+
+        <!-- Username field: label first, then the text box -->
+        <label for="username">Username</label>
+        <input type="text" id="username" th:field="*{username}"
+               autocomplete="username" autofocus/>
+
+        <!-- Password field: the browser masks the characters that are typed -->
+        <label for="password">Password</label>
+        <input type="password" id="password" th:field="*{password}"
+               autocomplete="current-password"/>
+
+        <!-- Submit button that posts the form to the controller -->
+        <button type="submit" class="login-button">Login</button>
+    </form>
+
+    <!-- Short notice, shown only when the user arrives here after logging out -->
+    <p class="notice" th:if="${notice}" th:text="${notice}">You have been signed out.</p>
+
+</div>
+
+</body>
+</html>

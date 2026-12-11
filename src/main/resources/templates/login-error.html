@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!--
+    BIT235 Object Oriented Programming - Assessment 2 Part A
+    Student: Wu Kailong (S1580792), Class IT1
+    Error view returned when authentication does not succeed (view name: login-error).
+    The controller adds errorTitle and errorMessage to the model.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Login failed - Wiki Administration</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<div class="page">
+
+    <!-- Heading chosen by the controller for the failure that occurred -->
+    <h1 th:text="${errorTitle}">Authentication failed</h1>
+
+    <!-- Error message block carrying the reason for the failure -->
+    <p class="notice error" th:text="${errorMessage}">
+        The username or password you entered is incorrect.
+    </p>
+
+    <!-- Echo the rejected username when one was submitted -->
+    <div class="detail" th:if="${attemptedUsername}">
+        <span>Username submitted</span>
+        <strong th:text="${attemptedUsername}">guest</strong>
+    </div>
+
+    <!-- Returns to the login screen without keeping any entered data -->
+    <a class="link-button" th:href="@{/login}">Back to the login page</a>
+
+</div>
+
+</body>
+</html>

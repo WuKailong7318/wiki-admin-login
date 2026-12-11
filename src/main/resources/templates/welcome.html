@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--
+    BIT235 Object Oriented Programming - Assessment 2 Part A
+    Student: Wu Kailong (S1580792), Class IT1
+    Welcome view rendered by Thymeleaf after a successful login.
+    The username in the model is placed into the heading by th:text.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Welcome - Wiki Administration</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<div class="page">
+
+    <!-- Welcome message built from the model attribute set by the controller -->
+    <h1>Welcome, <span th:text="${username}">wukailong</span></h1>
+    <p>Your username and password were accepted, so you are now signed in
+        to the wiki administration area.</p>
+
+    <!-- Confirmation block for the successful authentication -->
+    <p class="notice">Login successful.</p>
+
+    <!-- Static account details for this stage of the assessment -->
+    <div class="detail">
+        <span>Username</span>
+        <strong th:text="${username}">wukailong</strong>
+    </div>
+    <div class="detail">
+        <span>Role</span>
+        <strong>Wiki administrator</strong>
+    </div>
+
+    <!-- Logout is a GET request that ends the session -->
+    <a class="btn" th:href="@{/logout}">Log out</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Student: Wu Kailong (S1580792), Class IT1
+target/
+*.class
+*.jar
+.idea/
+*.iml
+.vscode/
+.DS_Store
