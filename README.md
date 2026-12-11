@@ -3,6 +3,8 @@
 BIT235 Object Oriented Programming — Assessment 2 Part A
 Student: Wu Kailong (S1580792), Class IT1
 
+Repository: <https://github.com/WuKailong7318/wiki-admin-login>
+
 A Spring Boot MVC application that presents a login screen to wiki administrators,
 checks the submitted username and password against a hard-coded account, and returns
 either a welcome page or an error page.
